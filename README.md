@@ -1,6 +1,6 @@
 # Moving Upwards
 
-The Hugo migration is ready for local review. Production at <https://dschoenleber.github.io/> still runs Jekyll. This branch includes the replacement Pages workflow; **do not merge it into `gh-pages` until the cutover is approved.** See [the review and cutover plan](REVIEW.md).
+The Hugo site at <https://dschoenleber.github.io/> is published by GitHub Actions from `gh-pages`. See [the migration notes](REVIEW.md) for cutover and rollback details.
 
 ## Preview and check
 
@@ -19,7 +19,7 @@ python3 scripts/check-site.py
 hugo --panicOnWarning  # production-style artifact in public/; does not publish
 ```
 
-The checker builds in fresh temporary directories and verifies routes, same-site links and fragments, static assets, the search index, syntax highlighting, Atom, and sitemap. It also builds math and draft fixtures, with a draft-enabled build as a positive control. No Jekyll configuration or Ruby is needed. Use a fresh destination for any artifact intended for publishing; Hugo does not clear all stale files from a previous build by default.
+The checker builds in fresh temporary directories and verifies routes, same-site links and fragments, static assets, the search index, syntax highlighting, Atom, and sitemap. It also builds math and draft fixtures, with a draft-enabled build as a positive control. Use a fresh destination for any artifact intended for publishing; Hugo does not clear all stale files from a previous build by default.
 
 ## Edit or add content
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and check Hugo without Ruby or Jekyll; optionally compare a Jekyll artifact."""
+"""Build and validate the generated Hugo site."""
 
 import argparse
 from html.parser import HTMLParser
@@ -37,11 +37,6 @@ class Markup(HTMLParser):
     @property
     def ids(self):
         return {attrs['id'] for _, attrs in self.tags if 'id' in attrs}
-
-    @property
-    def headings(self):
-        return {attrs['id'] for tag, attrs in self.tags
-                if tag in {'h2', 'h3', 'h4', 'h5', 'h6'} and 'id' in attrs}
 
 
 def route_file(root, path):
@@ -98,7 +93,7 @@ def feed_entries(root):
     return feed, entries
 
 
-def check_site(out, baseline):
+def check_site(out):
     for route in sorted(ROUTES):
         assert route_file(out, route).is_file(), f'Missing {route}'
     pages = {file: Markup(file.read_text(encoding='utf-8')) for file in out.rglob('*.html')}
@@ -165,27 +160,12 @@ def check_site(out, baseline):
         assert content.text and content.text.lstrip().startswith('<'), base
         check_references(out, base, references(Markup(content.text)), pages)
 
-    if baseline:
-        _, old_entries = feed_entries(baseline)
-        assert all(entries.get(url) == value for url, value in old_entries.items())
-        for route in POSTS:
-            old = Markup(route_file(baseline, route).read_text(encoding='utf-8'))
-            current = pages[route_file(out, route)]
-            old_anchors = old.headings | {id_ for id_ in old.ids if id_.startswith(('fn:', 'fnref:'))}
-            assert old_anchors <= current.ids, (route, old_anchors - current.ids)
-        for folder in ('assets/images', 'assets/docs'):
-            for old in (baseline / folder).rglob('*'):
-                if old.is_file():
-                    assert old.read_bytes() == (out / old.relative_to(baseline)).read_bytes(), old
     print(f'Checked routes, links and fragments across {len(pages)} HTML files, assets, search index, highlighting, Atom and sitemap.')
-    if baseline:
-        print('Matched Jekyll entry IDs/dates, post anchors and image/PDF bytes.')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--hugo', default='hugo', help='Hugo executable (default: hugo on PATH)')
-    parser.add_argument('--baseline', type=Path, help='optional production-style Jekyll build directory')
     args = parser.parse_args()
 
     def build(out, *flags):
@@ -196,7 +176,7 @@ def main():
         temp = Path(tmp)
         out = temp / 'site'
         build(out)
-        check_site(out, args.baseline)
+        check_site(out)
 
         content = temp / 'content'
         shutil.copytree(ROOT / 'content', content)
