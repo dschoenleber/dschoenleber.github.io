@@ -79,7 +79,7 @@ safari_pinned_tab = '/assets/images/favicons/safari-pinned-tab.svg'
 [params.homeInfoParams]
 Title = 'Moving Upwards'
 Content = 'Notes on data science, engineering, and building data-driven teams.'
-CurrentWork = 'My work as an ML engineer includes agentic AI.'
+CurrentWork = 'I’m a lead ML engineer working on applied AI, including agentic AI.'
 
 [[params.socialIcons]]
 name = 'github'

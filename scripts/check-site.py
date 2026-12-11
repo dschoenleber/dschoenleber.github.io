@@ -123,8 +123,19 @@ def check_site(out, baseline):
         article = pages[route_file(out, route)]
         assert any(tag == 'details' and 'toc' in attrs.get('class', '').split()
                    for tag, attrs in article.tags), route
-        assert any(tag == 'nav' and attrs.get('class') == 'post-return'
-                   for tag, attrs in article.tags), route
+        return_links = [i for i, (tag, attrs) in enumerate(article.tags)
+                        if tag == 'nav' and attrs.get('class') == 'post-return']
+        assert len(return_links) == 2, route
+        top, bottom = return_links
+        title = next(i for i, (tag, attrs) in enumerate(article.tags)
+                     if tag == 'h1' and 'post-title' in attrs.get('class', '').split())
+        content = next(i for i, (tag, attrs) in enumerate(article.tags)
+                       if tag == 'div' and 'post-content' in attrs.get('class', '').split())
+        assert top < title < content < bottom, route
+        assert all(article.tags[i + 1] == ('a', {'href': '/posts/'}) for i in return_links), route
+    for route in ('/', '/about/', '/search/', '/posts/'):
+        assert not any(attrs.get('class') == 'post-return'
+                       for _, attrs in pages[route_file(out, route)].tags), route
     model = pages[route_file(out, '/ml-model-selection/')]
     citation_targets = {attrs['href'] for _, attrs in model.tags if attrs.get('class') == 'footnote-ref'}
     return_targets = {attrs['href'] for _, attrs in model.tags if attrs.get('class') == 'footnote-backref'}
