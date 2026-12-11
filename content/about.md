@@ -20,6 +20,6 @@ I studied physics at the [University of Heidelberg](https://www.uni-heidelberg.d
 
 During my PhD I realized that working in the area of data science / AI would provide me with the flexibility that I wanted while allowing me to follow my passion for solving complex problems using analytical and computational methods. Consequently, I shifted my research focus in my PostDoc and applied machine learning methods such as Convolutional Neural Networks or Gaussian Process Optimization to physical systems.
 
-{{< notice title="Physics research" >}}
-My publications are listed on my [Google Scholar profile](https://scholar.google.de/citations?hl=de&user=HtdjK8kAAAAJ).
+{{< notice >}}
+For more on my physics research, visit my [Google Scholar profile](https://scholar.google.de/citations?hl=de&user=HtdjK8kAAAAJ).
 {{< /notice >}}

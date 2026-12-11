@@ -1,0 +1,71 @@
+name: Check and deploy Hugo
+
+on:
+  push:
+    branches: [gh-pages, migration/hugo]
+  pull_request:
+    branches: [gh-pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Supersede stale PR checks without interrupting production deployments.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('hugo-pr-{0}', github.event.number) || format('hugo-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: read
+    env:
+      HUGO_VERSION: '0.172.0'
+      HUGO_SHA256: '6c945801f805c730c37dfc6ab98a06f98bd75f105bb5f9d8ce8ad4c1b7f15034'
+    steps:
+      - name: Checkout with pinned PaperMod
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Install pinned Hugo
+        shell: bash
+        run: |
+          archive="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${archive}" \
+            --output "$archive"
+          printf '%s  %s\n' "$HUGO_SHA256" "$archive" | sha256sum --check
+          mkdir -p hugo-bin
+          tar -xzf "$archive" -C hugo-bin hugo
+          echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
+      - name: Check generated site
+        run: python3 scripts/check-site.py
+      - name: Build production artifact
+        run: hugo --environment production --panicOnWarning --destination "$RUNNER_TEMP/hugo-public"
+      - name: Configure Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/gh-pages'
+        uses: actions/configure-pages@v6
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/gh-pages'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/hugo-public
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/gh-pages'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

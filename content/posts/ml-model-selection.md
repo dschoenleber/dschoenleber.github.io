@@ -42,7 +42,7 @@ For ***algorithm selection***, following the above reasoning, we can use ***seve
 But why should we retrain the model after model selection / model evaluation? The answer is best illustrated using ***learning curves***. In a learning curve, the performance of a model both on the training and validation set is plotted as a function of the training set size. ***Fig. 1*** shows a typical learning curve: The training score (performance on the training set) decreases with increasing training set size while the validation score increases at the same time. High training score and low validation score at the same time indicates that the model has overfit the data, i.e., has adapted too well to the specific training set samples. As the training set increases, overfitting decreases, and the validation score increases.  
 Especially for data-hungry machine learning models, the learning curve might not yet have reached a plateau at the given training set size, which means the generalization error might still decrease when providing more data to the model. Hence, it seems reasonable to increase the training set (by adding the validation set) before estimating the generalization error on the test set, and to further take advantage of the test set data for model fitting before shipping the model. Whether or not this strategy is needed depends strongly on the slope of the learning curve at the initial training set size.
 
-{{< figure src="/assets/images/2018-12-12-ml-model-selection/learning_curve_illustration.png" alt="Example of a learning curve." caption="Fig. 1: Example of a learning curve." >}}
+{{< figure class="transparent-diagram" src="/assets/images/2018-12-12-ml-model-selection/learning_curve_illustration-transparent.webp" alt="Example of a learning curve." caption="Fig. 1: Example of a learning curve." >}}
 
 Learning curves further allow to easily illustrate the concept of (statistical) ***bias*** and ***variance***. Bias in this context refers to erroneous (e.g. simplifying) model assumptions, which can cause the model to underfit the data. A high-bias model does not adequately capture the structure present in the data. Variance on the other hand quantifies how much the model varies as we change the training data. A high-variance model is very sensitive to small fluctuations in the training data, which can cause the model to overfit. The amount of bias and variance can be estimated using learning curves: A model exhibits high variance, but low bias if the training score plateaus at a high level while the validation score at a low level, i.e., if there is a large gap between training and validation score. A model with low variance but high bias, in contrast, is a model where both training and validation score are low, but similar. Very simple models are high-bias, low-variance while with increasing model complexity they become low-bias, high-variance.
 
@@ -68,7 +68,7 @@ For ***hyperparameter selection***, we can use K-fold ***cross-validation*** (CV
 
 Subsequently, we train the model with the chosen hyperparameter set on the full training set and estimate the generalization error using the test set. Lastly, we retrain the model using the combined data of training and test set.
 
-{{< figure src="/assets/images/2018-12-12-ml-model-selection/cv_illustration.png" alt="Illustration of 5-fold cross-validation." caption="Fig. 2: Illustration of 5-fold cross-validation." >}}
+{{< figure class="transparent-diagram" src="/assets/images/2018-12-12-ml-model-selection/cv_illustration-transparent.webp" alt="Illustration of 5-fold cross-validation." caption="Fig. 2: Illustration of 5-fold cross-validation." >}}
 
 How many splits should we make, i.e., how should we choose K? Unfortunately, there is no free lunch, i.e., no single answer that always works best. If we choose K=N where N is the number of training examples, we are dealing with a method called ***leave-one-out cross-validation*** (LOOCV). The advantage here is that since we always use almost the entire data for training, the estimated prediction performance is approximately unbiased, meaning that the difference between expected value of the prediction error and “true” prediction error is very low. The disadvantage, however, is that LOOCV is computationally expensive and the variance can be high, meaning that our prediction performance estimate can fluctuate strongly around its “true” value. In contrast, if we choose K=5 or K=10, the variance of our prediction performance estimate is low, but our estimate might be overly pessimistic since we use only 80–90% of the available data for training (cf. discussion of the learning curve above). Nevertheless, 10-fold (or 5-fold) CV is recommended as a rule of thumb.[^esl]
 
@@ -83,7 +83,7 @@ For ***algorithm selection*** we need a more elaborate method. Here, ***nested c
 
 Lastly, we retrain the model using the combined data of training and test set.
 
-{{< figure src="/assets/images/2018-12-12-ml-model-selection/nested_cv_pic.png" alt="Illustration of 5x2 nested cross-validation." caption="Fig. 3: Illustration of 5x2 nested cross-validation." >}}
+{{< figure class="transparent-diagram" src="/assets/images/2018-12-12-ml-model-selection/nested_cv_pic-transparent.webp" alt="Illustration of 5x2 nested cross-validation." caption="Fig. 3: Illustration of 5x2 nested cross-validation." >}}
 
 ## The intricate business of nested cross-validation
 
@@ -97,7 +97,7 @@ In case you wondered how this slightly cumbersome procedure of nested cross-vali
 
 While by far not comprehensive, this post covers many important concepts and “best practices” concerning model selection. There is more to say about this topic, particularly about statistical tests for model selection and sampling-based methods for estimating the uncertainty of the performance estimates (e.g. bootstrapping). If this post just got you started, see the [references below](#references) for further reading.
 
-{{< notice title="Publication note" >}}
+{{< notice >}}
 This post appeared first on [esentri.com](https://www.esentri.com/a-short-introduction-to-model-selection/) on November 11, 2018, and subsequently on [Towards Data Science](https://towardsdatascience.com/a-short-introduction-to-model-selection-bb1bb9c73376).
 {{< /notice >}}
 

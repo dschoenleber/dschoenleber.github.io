@@ -1,4 +1,3 @@
 <aside class="content-notice">
-  <p class="content-notice-title"><strong>{{ .Get "title" }}</strong></p>
   {{ .Page.RenderString (dict "display" "block") (strings.TrimSpace .Inner) }}
 </aside>

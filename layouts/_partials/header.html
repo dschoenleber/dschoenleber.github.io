@@ -1,4 +1,4 @@
-{{- /* A text-only header; PaperMod still handles theme preference and persistence. */ -}}
+{{- /* PaperMod handles theme preference and persistence. */ -}}
 <header class="header">
     <nav class="header-nav" aria-label="Main">
         <div class="logo">
@@ -15,9 +15,14 @@
                 {{- end }}
             </ul>
             {{- if not site.Params.disableThemeToggle }}
-            <button type="button" id="theme-toggle" class="theme-toggle" accesskey="t">
-                <span class="theme-action-dark">Dark mode</span>
-                <span class="theme-action-light">Light mode</span>
+            <button type="button" id="theme-toggle" class="theme-toggle" accesskey="t" aria-label="Toggle color mode" title="Toggle color mode">
+                <svg class="moon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="sun" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42m0-15.56-1.42 1.42M5.64 18.36l-1.42 1.42"/>
+                </svg>
             </button>
             {{- end }}
         </div>

@@ -1,6 +1,6 @@
 # Moving Upwards
 
-The Hugo migration is ready for local review. Production at <https://dschoenleber.github.io/> still runs Jekyll. **Do not merge this branch into `gh-pages` as-is:** the deployment workflow is intentionally unchanged. See [the review and cutover plan](REVIEW.md).
+The Hugo migration is ready for local review. Production at <https://dschoenleber.github.io/> still runs Jekyll. This branch includes the replacement Pages workflow; **do not merge it into `gh-pages` until the cutover is approved.** See [the review and cutover plan](REVIEW.md).
 
 ## Preview and check
 
@@ -25,4 +25,5 @@ The checker builds in fresh temporary directories and verifies routes, same-site
 
 - Edit Markdown in `content/`. New posts start as drafts: `hugo new content posts/my-next-post.md`. Preview drafts only with `hugo server --buildDrafts` on loopback; that preview also indexes drafts. Remove `--buildDrafts` and restart the server to review the public site again.
 - New posts use `/posts/<filename>/`; `url:` in the migrated posts pins their original paths. `assets/images/` and `assets/docs/` are mounted at their original `/assets/` URLs. Local theme CSS lives in `assets/css/extended/`; PaperMod is pinned at `118119693d8b5ac211b939775678310973bcb232`.
+- Inline plots use transparent WebP variants so the same figures work in both color modes. The original images still resolve at their public URLs. Regenerate the variants with `python3 scripts/make-transparent-diagrams.py` (requires Pillow with WebP support; not needed to build the site).
 - Use `\(...\)` for inline TeX and `$$...$$` or `\[...\]` for displayed TeX. Hugo emits native MathML at build time, without a MathJax CDN dependency.
