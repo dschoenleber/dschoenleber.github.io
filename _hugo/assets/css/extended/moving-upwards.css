@@ -1,0 +1,60 @@
+:root {
+    --accent: #006451;
+    --theme: #fdfcf9;
+    --entry: #fdfcf9;
+    --border: #e4e6df;
+}
+
+.dark {
+    --accent: #89d8c0;
+}
+
+.list:not(.dark) {
+    background: var(--theme);
+}
+
+.header {
+    border-bottom: 1px solid var(--border);
+}
+
+.first-entry.home-info {
+    min-height: 0;
+    margin-block: clamp(2.5rem, 8vw, 5rem) 2rem;
+}
+
+.home-info .entry-header h1 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+}
+
+.home-info .entry-content {
+    max-width: 46ch;
+    font-size: 1.125rem;
+}
+
+.post-title {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    letter-spacing: -0.025em;
+}
+
+.post-content a:hover,
+.post-entry:hover .entry-header,
+.social-icons a:hover {
+    color: var(--accent);
+}
+
+.post-single .entry-cover img {
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+}
+
+.post-content figure img {
+    height: auto;
+}
+
+.post-content figure figcaption,
+.post-single .entry-cover p {
+    color: var(--secondary);
+    font-size: 0.875rem;
+}
