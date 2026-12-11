@@ -66,6 +66,10 @@ ShowToc = true
 UseHugoToc = true
 ShowShareButtons = false
 
+[params.fuseOpts]
+# Keep typo tolerance without matching loosely related words in page text.
+threshold = 0.3
+
 [params.cover]
 hiddenInList = true
 
