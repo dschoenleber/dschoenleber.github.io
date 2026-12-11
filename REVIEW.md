@@ -9,22 +9,9 @@
 
 Hugo replaces Minimal Mistakes' wide, image-backed headers with PaperMod's single-column layout and captioned covers below the title. The homepage is a compact post index with GitHub and LinkedIn links in the intro, not the footer. About keeps its biography, profile photo, social links and thesis download. The posts keep their published URLs, heading and footnote anchors, illustrations and code. Hugo adds a collapsible, bullet-free TOC, a sun/moon mode button with an accessible label, and browser search. The feed stays Atom at `/feed.xml`, with unchanged IDs, permalinks and publication timestamps for the existing entries. The sitemap includes the new navigation and taxonomy pages as well as the preserved routes.
 
-The comparison build used the clean `gh-pages` checkout at `a39ae31d0df2a2d0553e642736e6dc62fe3f4c8a`. With that checkout's Ruby bundle already available, reproduce the baseline without building into it:
+The pre-cutover comparison used the Jekyll source at `a39ae31d0df2a2d0553e642736e6dc62fe3f4c8a`. The local checker now validates the Hugo output only. The current content has no TeX equations; the checker exercises math with an isolated fixture. Native MathML targets modern browsers; external links and live feed-reader behavior are not tested by the offline checker.
 
-```sh
-# From this migration worktree
-migration=$PWD
-mkdir -p .review
-(cd ../docs && JEKYLL_ENV=production bundle exec jekyll build \
-  --destination "$migration/.review/jekyll" --disable-disk-cache \
-  --baseurl '' --strict_front_matter)
-python3 scripts/check-site.py --baseline .review/jekyll
-python3 -m http.server 4001 --bind 127.0.0.1 --directory .review/jekyll
-```
-
-The simple Jekyll preview serves its generated custom page at `/404.html`; it doesn't use it as the response to arbitrary missing URLs. Hugo's preview does. Jekyll's existing Sass deprecation warnings remain non-blocking. The current content has no TeX equations; the checker exercises math with an isolated fixture. Native MathML targets modern browsers; external links and live feed-reader behavior are not tested by the offline checker.
-
-## Proposed Pages cutover — after approval only
+## Pages cutover and rollback notes
 
 1. Confirm the last successful Pages deployment and record its SHA and artifact, if retained. The known-good Jekyll source for this review is **`a39ae31d0df2a2d0553e642736e6dc62fe3f4c8a`**; keep it reachable and re-confirm immediately before cutover. Keep Pages configured for **GitHub Actions** and continue deploying Jekyll while reviewing Hugo. If CI is wanted before cutover, use a build-only check without deploy permissions.
 2. Review `.github/workflows/hugo.yml` in the cutover PR. It replaces the Jekyll workflow on this branch, checks out the pinned PaperMod submodule, installs checksum-verified Hugo `0.172.0`, runs `python3 scripts/check-site.py`, and builds a fresh production artifact with no draft flags. PRs and migration-branch pushes build only; Pages upload and deployment are limited to non-PR runs on `gh-pages`. Confirm the PR build passes, then, after approval, land the migration and workflow together, preferably as one squash commit for straightforward rollback.
