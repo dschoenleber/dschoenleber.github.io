@@ -1,16 +1,15 @@
 ---
-layout: splash
-
 title: "A \"short\" introduction to model selection"
-tags: 
+date: 2021-05-20T00:00:00+02:00
+url: /ml-model-selection/
+tags:
   - machine learning
   - tutorial
 
-excerpt: "An overview over hyperparameter selection & algorithm selection with big and small data."
-header:
-  overlay_color: "#000"
-  overlay_filter: "0.3"
-  overlay_image: /assets/images/javier-allegue-barros-C7B-ExXpOIE-unsplash.jpg
+summary: "An overview over hyperparameter selection & algorithm selection with big and small data."
+cover:
+  image: /assets/images/javier-allegue-barros-C7B-ExXpOIE-unsplash.jpg
+  alt: "A signpost silhouetted against the sunset"
   caption: "Photo by [Javier Allegue Barros](https://unsplash.com/@soymeraki) on [Unsplash](https://unsplash.com/)"
 ---
 
@@ -43,7 +42,7 @@ For ***algorithm selection***, following the above reasoning, we can use ***seve
 But why should we retrain the model after model selection / model evaluation? The answer is best illustrated using ***learning curves***. In a learning curve, the performance of a model both on the training and validation set is plotted as a function of the training set size. ***Fig. 1*** shows a typical learning curve: The training score (performance on the training set) decreases with increasing training set size while the validation score increases at the same time. High training score and low validation score at the same time indicates that the model has overfit the data, i.e., has adapted too well to the specific training set samples. As the training set increases, overfitting decreases, and the validation score increases.  
 Especially for data-hungry machine learning models, the learning curve might not yet have reached a plateau at the given training set size, which means the generalization error might still decrease when providing more data to the model. Hence, it seems reasonable to increase the training set (by adding the validation set) before estimating the generalization error on the test set, and to further take advantage of the test set data for model fitting before shipping the model. Whether or not this strategy is needed depends strongly on the slope of the learning curve at the initial training set size.
 
-{% include figure image_path="/assets/images/2018-12-12-ml-model-selection/learning_curve_illustration.png" alt="Example of a learning curve." caption="Fig. 1: Example of a learning curve." %}
+{{< figure src="/assets/images/2018-12-12-ml-model-selection/learning_curve_illustration.png" alt="Example of a learning curve." caption="Fig. 1: Example of a learning curve." >}}
 
 Learning curves further allow to easily illustrate the concept of (statistical) ***bias*** and ***variance***. Bias in this context refers to erroneous (e.g. simplifying) model assumptions, which can cause the model to underfit the data. A high-bias model does not adequately capture the structure present in the data. Variance on the other hand quantifies how much the model varies as we change the training data. A high-variance model is very sensitive to small fluctuations in the training data, which can cause the model to overfit. The amount of bias and variance can be estimated using learning curves: A model exhibits high variance, but low bias if the training score plateaus at a high level while the validation score at a low level, i.e., if there is a large gap between training and validation score. A model with low variance but high bias, in contrast, is a model where both training and validation score are low, but similar. Very simple models are high-bias, low-variance while with increasing model complexity they become low-bias, high-variance.
 
@@ -69,7 +68,7 @@ For ***hyperparameter selection***, we can use K-fold ***cross-validation*** (CV
 
 Subsequently, we train the model with the chosen hyperparameter set on the full training set and estimate the generalization error using the test set. Lastly, we retrain the model using the combined data of training and test set.
 
-{% include figure image_path="/assets/images/2018-12-12-ml-model-selection/cv_illustration.png" alt="Illustration of 5-fold cross-validation." caption="Fig. 2: Illustration of 5-fold cross-validation." %}
+{{< figure src="/assets/images/2018-12-12-ml-model-selection/cv_illustration.png" alt="Illustration of 5-fold cross-validation." caption="Fig. 2: Illustration of 5-fold cross-validation." >}}
 
 How many splits should we make, i.e., how should we choose K? Unfortunately, there is no free lunch, i.e., no single answer that always works best. If we choose K=N where N is the number of training examples, we are dealing with a method called ***leave-one-out cross-validation*** (LOOCV). The advantage here is that since we always use almost the entire data for training, the estimated prediction performance is approximately unbiased, meaning that the difference between expected value of the prediction error and “true” prediction error is very low. The disadvantage, however, is that LOOCV is computationally expensive and the variance can be high, meaning that our prediction performance estimate can fluctuate strongly around its “true” value. In contrast, if we choose K=5 or K=10, the variance of our prediction performance estimate is low, but our estimate might be overly pessimistic since we use only 80–90% of the available data for training (cf. discussion of the learning curve above). Nevertheless, 10-fold (or 5-fold) CV is recommended as a rule of thumb [2].
 
@@ -84,7 +83,7 @@ For ***algorithm selection*** we need a more elaborate method. Here, ***nested c
 
 Lastly, we retrain the model using the combined data of training and test set.
 
-{% include figure image_path="/assets/images/2018-12-12-ml-model-selection/nested_cv_pic.png" alt="Illustration of 5x2 nested cross-validation." caption="Fig. 3: Illustration of 5x2 nested cross-validation." %}
+{{< figure src="/assets/images/2018-12-12-ml-model-selection/nested_cv_pic.png" alt="Illustration of 5x2 nested cross-validation." caption="Fig. 3: Illustration of 5x2 nested cross-validation." >}}
 
 ## The intricate business of nested cross-validation
 
@@ -105,5 +104,4 @@ While by far not comprehensive, this post covers many important concepts and “
 \[3\]: [The Ultimate Guide to Evaluation and Selection of Models in Machine Learning](https://neptune.ai/blog/the-ultimate-guide-to-evaluation-and-selection-of-models-in-machine-learning) on the neptune.ai blog.  
 \[4\]: See Stackexchange discussions [here](https://stats.stackexchange.com/questions/65128/nested-cross-validation-for-model-selection), [here](https://stats.stackexchange.com/questions/251752/model-selection-problem-using-nested-cross-validation-in-presence-of-several-alt) and [here](https://stats.stackexchange.com/questions/232897/how-to-build-the-final-model-and-tune-probability-threshold-after-nested-cross-v).
 
-{: .notice}
-This post appeared first on [esentri.com](https://www.esentri.com/a-short-introduction-to-model-selection/) on November 11, 2018; and subsequently on [towardsdatascience.com](https://towardsdatascience.com/a-short-introduction-to-model-selection-bb1bb9c73376).
+> This post appeared first on [esentri.com](https://www.esentri.com/a-short-introduction-to-model-selection/) on November 11, 2018; and subsequently on [towardsdatascience.com](https://towardsdatascience.com/a-short-introduction-to-model-selection-bb1bb9c73376).

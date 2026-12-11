@@ -1,6 +1,6 @@
 ---
 title: "Avoiding mistakes when working with JSON data in pandas"
-date: 2021-06-04
+date: 2021-06-04T00:00:00+02:00
 url: /pandas-json-performance/
 summary: "A tale on how using pandas .apply with a bloated function can not only hurt performance, but also have severe memory implications."
 description: "How a pandas .apply routine used over 8 GB of memory, and what changed when it was rewritten."

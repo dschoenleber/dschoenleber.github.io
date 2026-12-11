@@ -3,17 +3,41 @@ locale = 'en-US'
 title = 'Moving Upwards'
 theme = 'PaperMod'
 enableEmoji = true
+enableRobotsTXT = true
+
+timeZone = 'Europe/Berlin'
 
 [outputs]
-home = ['HTML', 'RSS', 'JSON']
+home = ['HTML', 'Atom', 'JSON']
+section = ['HTML']
+taxonomy = ['HTML']
+term = ['HTML']
 
-[outputFormats.RSS]
+[mediaTypes.'application/atom+xml']
+suffixes = ['xml']
+
+[outputFormats.Atom]
+mediaType = 'application/atom+xml'
 baseName = 'feed'
+rel = 'alternate'
 
-# Reuse the existing images without copying them or changing their public paths.
+[markup.highlight]
+noClasses = false
+
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)']]
+
+# Publish the existing images and downloads at their original URLs.
 [[module.mounts]]
-source = '../assets/images'
+source = 'assets/images'
 target = 'static/assets/images'
+
+[[module.mounts]]
+source = 'assets/docs'
+target = 'static/assets/docs'
 
 [[menus.main]]
 name = 'Posts'
@@ -21,9 +45,17 @@ pageRef = '/posts'
 weight = 10
 
 [[menus.main]]
+name = 'About'
+pageRef = '/about'
+weight = 20
+
+[[menus.main]]
 name = 'Search'
 pageRef = '/search'
-weight = 20
+weight = 30
+
+[services.rss]
+limit = 10
 
 [params]
 author = 'David Schönleber'

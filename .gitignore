@@ -1,3 +1,4 @@
-_site/
-vendor/
-.bundle/
+/public/
+/resources/_gen/
+/.hugo_build.lock
+/.review/

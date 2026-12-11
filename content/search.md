@@ -1,6 +1,6 @@
 ---
 title: Search
 layout: search
-placeholder: "Search posts…"
+placeholder: "Search the blog…"
 hideMeta: true
 ---

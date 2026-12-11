@@ -1,27 +1,28 @@
 # Moving Upwards
 
-A Jekyll blog using Minimal Mistakes, published at <https://dschoenleber.github.io/>.
+The Hugo migration is ready for local review. Production at <https://dschoenleber.github.io/> still runs Jekyll. **Do not merge this branch into `gh-pages` as-is:** the deployment workflow is intentionally unchanged. See [the review and cutover plan](REVIEW.md).
 
-## Preview locally
+## Preview and check
 
-Install the Ruby version in [`.ruby-version`](.ruby-version), then run:
-
-```sh
-bundle install
-bundle exec jekyll serve
-```
-
-Open <http://localhost:4000/>. Posts live in `_posts/`, standalone pages in `_pages/`, and images and downloads in `assets/`.
-
-## Run the CI checks locally
+Use [Hugo](https://gohugo.io/installation/) **0.172.0** (standard edition is sufficient), Git, and Python 3.9+ for the checks. Run from this worktree's root:
 
 ```sh
-JEKYLL_ENV=production bundle exec jekyll build --baseurl '' --strict_front_matter
-bundle exec ruby .github/scripts/check-site.rb _site
+git submodule update --init -- themes/PaperMod
+hugo server --bind 127.0.0.1 --port 1314 \
+  --baseURL http://127.0.0.1:1314/ --renderToMemory
 ```
 
-The check verifies the homepage, 404 page, feed, sitemap, and same-site links and asset references in generated HTML. It runs offline and does not check external URLs or fragment anchors. Minimal Mistakes currently emits Sass deprecation warnings; they do not block the build.
+Open <http://127.0.0.1:1314/>. At [/search/](http://127.0.0.1:1314/search/), try `orjson`, `matryoshka`, `Goldberg`, or `quantum mechanical systems`. PaperMod queries the generated index in the browser; it needs JavaScript but no search service or Node build.
 
-## Publish
+```sh
+python3 scripts/check-site.py
+hugo --panicOnWarning  # production-style artifact in public/; does not publish
+```
 
-Open a pull request targeting `gh-pages` to run a production build and the site checks without deploying. A successful push to `gh-pages` publishes through GitHub Pages; you can also run **Check and deploy Jekyll** manually from the Actions tab with `gh-pages` selected. In the repository settings, **Pages → Build and deployment → Source** should be **GitHub Actions**.
+The checker builds in fresh temporary directories and verifies routes, same-site links and fragments, static assets, the search index, syntax highlighting, Atom, and sitemap. It also builds math and draft fixtures, with a draft-enabled build as a positive control. No Jekyll configuration or Ruby is needed. Use a fresh destination for any artifact intended for publishing; Hugo does not clear all stale files from a previous build by default.
+
+## Edit or add content
+
+- Edit Markdown in `content/`. New posts start as drafts: `hugo new content posts/my-next-post.md`. Preview drafts only with `hugo server --buildDrafts` on loopback; that preview also indexes drafts. Remove `--buildDrafts` and restart the server to review the public site again.
+- New posts use `/posts/<filename>/`; `url:` in the migrated posts pins their original paths. `assets/images/` and `assets/docs/` are mounted at their original `/assets/` URLs. Local theme CSS lives in `assets/css/extended/`; PaperMod is pinned at `118119693d8b5ac211b939775678310973bcb232`.
+- Use `\(...\)` for inline TeX and `$$...$$` or `\[...\]` for displayed TeX. Hugo emits native MathML at build time, without a MathJax CDN dependency.

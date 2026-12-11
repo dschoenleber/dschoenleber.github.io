@@ -1,16 +1,15 @@
 ---
-layout: splash
-
 title: "Data-driven organizations as Potemkin villages"
-tags: 
+date: 2021-08-03T00:00:00+02:00
+url: /challenges-building-data-driven-orgs/
+tags:
   - analytics
   - data org
 
-excerpt: "An analysis of why many organizations fail to be data-driven."
-header:
-  overlay_color: "#000"
-  overlay_filter: "0.3"
-  overlay_image: /assets/images/marius-badstuber-wFHqJCuGB1g-unsplash.jpg
+summary: "An analysis of why many organizations fail to be data-driven."
+cover:
+  image: /assets/images/marius-badstuber-wFHqJCuGB1g-unsplash.jpg
+  alt: "A row of ornate building facades"
   caption: "Photo by [Marius Badstuber](https://unsplash.com/@marius_badstuber) on [Unsplash](https://unsplash.com/)"
 ---
 

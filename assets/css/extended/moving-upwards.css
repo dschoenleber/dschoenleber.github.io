@@ -121,6 +121,21 @@ details.toc summary {
     height: auto;
 }
 
+.about-profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-block-end: 1.5rem;
+}
+
+.about-profile img {
+    width: 5rem;
+    height: 5rem;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0;
+}
+
 .post-content figure figcaption,
 .post-single .entry-cover p {
     color: var(--secondary);
