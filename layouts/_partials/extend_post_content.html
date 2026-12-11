@@ -1,0 +1,7 @@
+{{- if and .IsPage (eq .Section "posts") }}
+{{- with .CurrentSection }}
+<nav class="post-return" aria-label="Post navigation">
+  <a href="{{ .RelPermalink }}"><span aria-hidden="true">←</span> Back to all posts</a>
+</nav>
+{{- end }}
+{{- end }}

@@ -5,6 +5,7 @@
     </header>
     <div class="entry-content md-content">
         {{ .Content | $.Page.RenderString (dict "display" "block") }}
+        {{ with .CurrentWork }}<p class="home-current-work">{{ . }}</p>{{ end }}
     </div>
     {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
 </article>

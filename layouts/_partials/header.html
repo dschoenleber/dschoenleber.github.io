@@ -8,7 +8,9 @@
             <ul id="menu" class="menu">
                 {{- range site.Menus.main }}
                 <li>
-                    <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} class="active" aria-current="page"{{ end }}{{ if eq .PageRef "/search" }} accesskey="/"{{ end }}>{{ .Name }}</a>
+                    {{- $current := $.IsMenuCurrent "main" . }}
+                    {{- $inPosts := and (eq .PageRef "/posts") (eq $.Section "posts") }}
+                    <a href="{{ .URL }}"{{ if or $current $inPosts }} class="active"{{ end }}{{ if $current }} aria-current="page"{{ end }}{{ if eq .PageRef "/search" }} accesskey="/"{{ end }}>{{ .Name }}</a>
                 </li>
                 {{- end }}
             </ul>

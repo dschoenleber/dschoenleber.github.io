@@ -9,7 +9,7 @@ hidemeta: true
 
 Hi, I'm **David**.  
 
-I am currently working as a Data Scientist at the [Bosch Center for Artificial Intelligence](https://www.bosch-ai.com/) (BCAI), where I work on the creation and industrialization of machine learning solutions across Bosch's various business domains.
+I work as an ML engineer at the [Bosch Center for Artificial Intelligence](https://www.bosch-ai.com/) (BCAI), where I work on the creation and industrialization of machine learning solutions across Bosch's various business domains.
 
 Prior to joining BCAI, I worked as a Data Science Consultant at [esentri](https://www.esentri.com/author/david-schoenleber/) across the full data science stack: developing and deploying machine learning solutions, designing and implementing analytics infrastructures in the cloud, and generally helping organizations create value through data.
 As a result, I strongly believe that an "end-to-end mindset" is key to the success of data science and machine learning projects.
@@ -20,4 +20,6 @@ I studied physics at the [University of Heidelberg](https://www.uni-heidelberg.d
 
 During my PhD I realized that working in the area of data science / AI would provide me with the flexibility that I wanted while allowing me to follow my passion for solving complex problems using analytical and computational methods. Consequently, I shifted my research focus in my PostDoc and applied machine learning methods such as Convolutional Neural Networks or Gaussian Process Optimization to physical systems.
 
-> If you want to know more about my physics research, visit my [Google Scholar profile](https://scholar.google.de/citations?hl=de&user=HtdjK8kAAAAJ).
+{{< notice title="Physics research" >}}
+My publications are listed on my [Google Scholar profile](https://scholar.google.de/citations?hl=de&user=HtdjK8kAAAAJ).
+{{< /notice >}}

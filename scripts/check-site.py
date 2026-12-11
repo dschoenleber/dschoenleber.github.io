@@ -123,6 +123,13 @@ def check_site(out, baseline):
         article = pages[route_file(out, route)]
         assert any(tag == 'details' and 'toc' in attrs.get('class', '').split()
                    for tag, attrs in article.tags), route
+        assert any(tag == 'nav' and attrs.get('class') == 'post-return'
+                   for tag, attrs in article.tags), route
+    model = pages[route_file(out, '/ml-model-selection/')]
+    citation_targets = {attrs['href'] for _, attrs in model.tags if attrs.get('class') == 'footnote-ref'}
+    return_targets = {attrs['href'] for _, attrs in model.tags if attrs.get('class') == 'footnote-backref'}
+    assert citation_targets == {f'#fn:{i}' for i in range(1, 5)}
+    assert return_targets == {f'#fnref:{i}' for i in range(1, 5)} | {f'#fnref{i}:2' for i in range(1, 4)}
     assert SITE + '/about/' in indexed and SITE + '/search/' not in indexed
     check_references(out, SITE, indexed, pages)
     code = pages[route_file(out, '/pandas-json-performance/')]
