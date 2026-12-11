@@ -1,14 +1,12 @@
 :root {
-    --accent: #006451;
-    --callout-accent: #516783;
+    --accent: #516783;
     --theme: #fdfcf9;
     --entry: #fdfcf9;
     --border: #e4e6df;
 }
 
 :root[data-theme="dark"] {
-    --accent: #89d8c0;
-    --callout-accent: #9cb4d3;
+    --accent: #9cb4d3;
 }
 
 .list {
@@ -76,6 +74,7 @@
 }
 
 .header-nav :focus-visible,
+.post-content :focus-visible,
 .post-return :focus-visible,
 .toc :focus-visible {
     outline: 2px solid var(--accent);
@@ -111,10 +110,25 @@
     letter-spacing: -0.025em;
 }
 
-.post-content a:hover,
+.post-content a:not(.anchor),
 .post-entry:hover .entry-header,
-.social-icons a:hover {
+.social-icons a:hover,
+.toc a:hover {
     color: var(--accent);
+}
+
+.post-content a:not(.anchor):hover {
+    text-decoration-thickness: 2px;
+}
+
+.searchbox input:focus,
+.searchResults li:hover,
+.searchResults li:focus-within {
+    border-color: var(--accent);
+}
+
+.searchResults li .entry-link:focus {
+    outline-color: var(--accent);
 }
 
 .post-single .entry-cover img {
@@ -188,9 +202,9 @@ details.toc summary {
     margin-block: 1.5rem;
     padding: 0.875rem 1rem;
     border: 0;
-    border-inline-start: 3px solid var(--callout-accent);
+    border-inline-start: 3px solid var(--accent);
     border-radius: var(--radius);
-    background: color-mix(in srgb, var(--callout-accent) 7%, var(--theme));
+    background: color-mix(in srgb, var(--accent) 7%, var(--theme));
 }
 
 .post-content blockquote > :last-child,
