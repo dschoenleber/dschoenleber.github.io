@@ -1,0 +1,90 @@
+baseURL = 'https://dschoenleber.github.io/'
+locale = 'en-US'
+title = 'Moving Upwards'
+theme = 'PaperMod'
+enableEmoji = true
+enableRobotsTXT = true
+
+timeZone = 'Europe/Berlin'
+
+[outputs]
+home = ['HTML', 'Atom', 'JSON']
+section = ['HTML']
+taxonomy = ['HTML']
+term = ['HTML']
+
+[mediaTypes.'application/atom+xml']
+suffixes = ['xml']
+
+[outputFormats.Atom]
+mediaType = 'application/atom+xml'
+baseName = 'feed'
+rel = 'alternate'
+
+[markup.highlight]
+noClasses = false
+
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)']]
+
+# Publish the existing images and downloads at their original URLs.
+[[module.mounts]]
+source = 'assets/images'
+target = 'static/assets/images'
+
+[[module.mounts]]
+source = 'assets/docs'
+target = 'static/assets/docs'
+
+[[menus.main]]
+name = 'Posts'
+pageRef = '/posts'
+weight = 10
+
+[[menus.main]]
+name = 'About'
+pageRef = '/about'
+weight = 20
+
+[[menus.main]]
+name = 'Search'
+pageRef = '/search'
+weight = 30
+
+[services.rss]
+limit = 10
+
+[params]
+author = 'David Schönleber'
+description = 'Notes on data science, engineering, and building data-driven teams.'
+defaultTheme = 'auto'
+ShowReadingTime = true
+ShowToc = true
+UseHugoToc = true
+ShowShareButtons = false
+
+[params.cover]
+hiddenInList = true
+
+[params.assets]
+favicon = '/assets/images/favicons/favicon.ico'
+favicon16x16 = '/assets/images/favicons/favicon-16x16.png'
+favicon32x32 = '/assets/images/favicons/favicon-32x32.png'
+apple_touch_icon = '/assets/images/favicons/apple-touch-icon.png'
+safari_pinned_tab = '/assets/images/favicons/safari-pinned-tab.svg'
+
+[params.homeInfoParams]
+Title = 'Moving Upwards'
+Content = 'Notes on data science, engineering, and building data-driven teams.'
+CurrentWork = 'I’m a lead ML engineer working on applied AI, including agentic AI.'
+
+[[params.socialIcons]]
+name = 'github'
+url = 'https://github.com/dschoenleber'
+
+[[params.socialIcons]]
+name = 'linkedin'
+url = 'https://www.linkedin.com/in/dschoenleber/'

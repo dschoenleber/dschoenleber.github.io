@@ -1,0 +1,28 @@
+{{- $self := (.OutputFormats.Get "Atom").Permalink -}}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse | first site.Config.Services.RSS.Limit -}}
+{{- $dateFormat := "2006-01-02T15:04:05Z07:00" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>{{ $self }}</id>
+  <title>{{ site.Title }}</title>
+  <subtitle>{{ site.Params.description }}</subtitle>
+  <link href="{{ $self }}" rel="self" type="application/atom+xml" />
+  <link href="{{ site.Home.Permalink }}" rel="alternate" type="text/html" />
+  <updated>{{ with $posts.ByLastmod.Reverse | first 1 }}{{ (index . 0).Lastmod.Format $dateFormat }}{{ else }}{{ now.UTC.Format $dateFormat }}{{ end }}</updated>
+  <author><name>{{ site.Params.author }}</name></author>
+  {{- range $posts }}
+  <entry>
+    {{- /* Jekyll's Atom IDs are canonical URLs without the trailing slash. */}}
+    <id>{{ strings.TrimSuffix "/" .Permalink }}</id>
+    <title>{{ .Title }}</title>
+    <link href="{{ .Permalink }}" rel="alternate" type="text/html" />
+    <published>{{ .PublishDate.Format $dateFormat }}</published>
+    <updated>{{ .Lastmod.Format $dateFormat }}</updated>
+    {{- range .Params.tags }}
+    <category term="{{ . }}" />
+    {{- end }}
+    <summary type="html">{{ .Summary | html }}</summary>
+    <content type="html" xml:base="{{ .Permalink }}">{{ .Content | html }}</content>
+  </entry>
+  {{- end }}
+</feed>

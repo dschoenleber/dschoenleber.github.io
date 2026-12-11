@@ -1,16 +1,15 @@
 ---
-layout: splash
-
-title: "Avoiding mistakes when working with `json` data in pandas"
-tags: 
+title: "Avoiding mistakes when working with JSON data in pandas"
+date: 2021-06-04T00:00:00+02:00
+url: /pandas-json-performance/
+summary: "A tale on how using pandas .apply with a bloated function can not only hurt performance, but also have severe memory implications."
+description: "How a pandas .apply routine used over 8 GB of memory, and what changed when it was rewritten."
+tags:
   - pandas
   - data wrangling
-
-excerpt: "A tale on how using pandas .apply with a bloated function can not only hurt performance, but also have severe memory implications."
-header:
-  overlay_color: "#000"
-  overlay_filter: "0.3"
-  overlay_image: /assets/images/markus-spiske-FXFz-sW0uwo-unsplash.jpg
+cover:
+  image: /assets/images/markus-spiske-FXFz-sW0uwo-unsplash.jpg
+  alt: "A laptop displaying green characters in a dark room"
   caption: "Photo by [Markus Spiske](https://unsplash.com/@markusspiske) on [Unsplash](https://unsplash.com/)"
 ---
 
@@ -39,7 +38,7 @@ def main():
   expanded_datascope = df['dataScope'].apply(json_to_series)
   df = df.drop(columns=['dataScope'])
   result = pd.concat([df, expanded_datascope], axis=1)
-  
+
   # ... other stuff ...
 ```
 
@@ -47,7 +46,13 @@ This worked fine initially, when the extract was uncompressed about `60 MB` (a f
 
 To record memory usage over time, we can use the utility `mprof` of the [`memory_profiler`](https://github.com/pythonprofilers/memory_profiler) module[^1]. In preparation, we remove anything from the workflow code that is not related to `json` loading, expanding, and assembling the final dataframe into a separate script called `performance_tests.py` (we suspect these steps to be the culprits). We then run `mprof run python performance_tests.py` and plot the result via `mprof plot -f`. As can be seen below, the memory consumption for loading less than `500 MB` `json` data into a `pandas` dataframe, expanding a string `json` column into many, and concatenating it with the original dataframe takes more than `8 GB` memory! :scream: Why does this happen?
 
-{% include figure image_path="/assets/images/2021-06-04-pandas-memory/memory_consumption_v1.jpg" alt="Memory consumption over time for the original routine `df['dataScope'].apply(json_to_series)`" caption="Memory consumption over time for the original routine `df['dataScope'].apply(json_to_series)`.  The plot was created using the utility [`mprof`](https://github.com/pythonprofilers/memory_profiler#time-based-memory-usage)." %}
+{{< figure
+  class="transparent-diagram"
+  src="/assets/images/2021-06-04-pandas-memory/memory_consumption_v1-transparent.webp"
+  alt="Memory consumption over time for the original routine df['dataScope'].apply(json_to_series)"
+  caption="Memory consumption over time for the original routine `df['dataScope'].apply(json_to_series)`.  The plot was created using the utility [`mprof`](https://github.com/pythonprofilers/memory_profiler#time-based-memory-usage)."
+  loading="lazy" width="5694" height="2486"
+>}}
 
 ## Into the rabbit hole
 
@@ -61,7 +66,7 @@ Line #    Mem usage    Increment  Occurences   Line Contents
 ...
 27   82.707 MiB    0.000 MiB           1     with open('data.zip', 'rb') as f:
 28   91.402 MiB    8.695 MiB           1       data = f.read()
-29                                           
+29
 30   91.457 MiB    0.055 MiB           1     with zipfile.ZipFile(io.BytesIO(data), mode = 'r') as zipdata:
 31   91.457 MiB    0.000 MiB           1       files = zipdata.infolist()
 32   91.457 MiB    0.000 MiB           1       assert len(files) == 1, "Zip file is expected to only contain one file"
@@ -74,7 +79,7 @@ Line #    Mem usage    Increment  Occurences   Line Contents
 63 7041.664 MiB    0.004 MiB           1     result = pd.concat([df, expanded_datascope], axis=1)
 ```
 
-we see that loading the json data into a `pandas` dataframe already takes more than `2 GB` memory, even though the dataframe itself is less than `600 MB` (run `df.info(memory_usage='deep')`). This is an unfortunate property of `pandas` and can only be improved on when running `pandas.read_json` in a separate process, which is not straightforward to do. The main memory increment comes through the line `df['dataScope'].apply(json_to_series)`, though.  
+we see that loading the json data into a `pandas` dataframe already takes more than `2 GB` memory, even though the dataframe itself is less than `600 MB` (run `df.info(memory_usage='deep')`). This is an unfortunate property of `pandas` and can only be improved on when running `pandas.read_json` in a separate process, which is not straightforward to do. The main memory increment comes through the line `df['dataScope'].apply(json_to_series)`, though.\
 (Note that there is quite a gap between the measurements via `mprof` vs. `memory_profiler` in this case. I am not sure why, I suspect `memory_profiler` is missing something here. For the remaining measurements below, both approaches are consistent with each other.)
 
 Why is `df['dataScope'].apply(json_to_series)` so memory-hungry (and inefficient, I might add - a runtime of more than 5 minutes is not quite mind-boggling)? First, creating an object such as `pandas.Series` is expensive - it involves type checks, index creation, and the creation of a [memory block](https://uwekorn.com/2020/05/24/the-one-pandas-internal.html). This explains the slow runtime. Second, a Series object itself is not a slim data structure itself: comparing the memory consumption of a Series object (`.memory_usage(index=True, deep=True).sum()`) to the memory consumption of the corresponding `dictionary` object (`sys.getsizeof()`), we find the latter to be a factor of two smaller. But the most important factor seems to lie in the inefficiency of growing data structures (in this case, `numpy` arrays) during the `.apply` call. There are two indications for this: there are about 10x as many calls to `numpy.array` than rows in the dataframe[^2], and splitting the routine in smaller pieces replacing `expanded_datascope = df['dataScope'].apply(json_to_series)` by
@@ -87,7 +92,13 @@ for ind in np.array_split(df.index, 100):
 
 reduces the **total** peak memory footprint to around `3 GB` while having no negative impact on the runtime at all (instead, it slightly reduces the runtime).
 
-{% include figure image_path="/assets/images/2021-06-04-pandas-memory/memory_consumption_v1-looped.jpg" alt="Memory consumption over time when applying `json_to_series` in batches." caption="Memory consumption over time when applying `json_to_series` in batches. The plot was created using the utility [`mprof`](https://github.com/pythonprofilers/memory_profiler#time-based-memory-usage)." %}
+{{< figure
+  class="transparent-diagram"
+  src="/assets/images/2021-06-04-pandas-memory/memory_consumption_v1-looped-transparent.webp"
+  alt="Memory consumption over time when applying json_to_series in batches."
+  caption="Memory consumption over time when applying `json_to_series` in batches. The plot was created using the utility [`mprof`](https://github.com/pythonprofilers/memory_profiler#time-based-memory-usage)."
+  loading="lazy" width="3014" height="1318"
+>}}
 
 This is a curious, but important takeaway: performing calculations that involve resizing of large, "complicated" objects is not a good idea, neither is using a memory-heavy object in `pandas` `.apply`.
 
@@ -104,7 +115,13 @@ expanded_datascope = pd.json_normalize(expanded_datascope)
 
 and see how it fares:
 
-{% include figure image_path="/assets/images/2021-06-04-pandas-memory/memory_consumption_v2.jpg" alt="Memory consumption over time for the modified routine using `json.loads` and subsequently `pandas.json_normalize`." caption="Memory consumption over time for the modified routine using `json.loads` and subsequently `pandas.json_normalize`.  The plot was created using the utility [`mprof`](https://github.com/pythonprofilers/memory_profiler#time-based-memory-usage)." %}
+{{< figure
+  class="transparent-diagram"
+  src="/assets/images/2021-06-04-pandas-memory/memory_consumption_v2-transparent.webp"
+  alt="Memory consumption over time for the modified routine using json.loads and subsequently pandas.json_normalize."
+  caption="Memory consumption over time for the modified routine using `json.loads` and subsequently `pandas.json_normalize`.  The plot was created using the utility [`mprof`](https://github.com/pythonprofilers/memory_profiler#time-based-memory-usage)."
+  loading="lazy" width="3014" height="1318"
+>}}
 
 :sweat_smile: We not only significantly reduced the memory footprint, but also reduced the runtime from about 340s to about 24s (factor 14!). By looking a the memory increment for those two lines we can verify that the memory reduction is due to our changes:
 

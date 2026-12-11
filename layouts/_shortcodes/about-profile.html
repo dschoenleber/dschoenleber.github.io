@@ -1,0 +1,8 @@
+<aside class="about-profile">
+  <img src="{{ "assets/images/profile-pic.jpg" | relURL }}" alt="Portrait of {{ site.Params.author }}">
+  <div>
+    <strong>{{ site.Params.author }}</strong><br>
+    <span>Germany</span>
+    {{ partial "social_icons.html" (dict "align" "left") }}
+  </div>
+</aside>
