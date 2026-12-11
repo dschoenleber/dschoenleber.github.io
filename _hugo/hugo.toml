@@ -4,6 +4,9 @@ title = 'Moving Upwards'
 theme = 'PaperMod'
 enableEmoji = true
 
+[outputs]
+home = ['HTML', 'RSS', 'JSON']
+
 [outputFormats.RSS]
 baseName = 'feed'
 
@@ -17,12 +20,18 @@ name = 'Posts'
 pageRef = '/posts'
 weight = 10
 
+[[menus.main]]
+name = 'Search'
+pageRef = '/search'
+weight = 20
+
 [params]
 author = 'David Schönleber'
 description = 'Notes on data science, engineering, and building data-driven teams.'
 defaultTheme = 'auto'
 ShowReadingTime = true
 ShowToc = true
+UseHugoToc = true
 ShowShareButtons = false
 
 [params.cover]
@@ -37,7 +46,7 @@ safari_pinned_tab = '/assets/images/favicons/safari-pinned-tab.svg'
 
 [params.homeInfoParams]
 Title = 'Moving Upwards'
-Content = 'Notes on data science, engineering, and building data-driven teams. Written by David Schönleber.'
+Content = 'Notes on data science, engineering, and building data-driven teams.'
 
 [[params.socialIcons]]
 name = 'github'
@@ -46,6 +55,3 @@ url = 'https://github.com/dschoenleber'
 [[params.socialIcons]]
 name = 'linkedin'
 url = 'https://www.linkedin.com/in/dschoenleber/'
-
-[params.footer]
-text = '[LinkedIn](https://www.linkedin.com/in/dschoenleber/)'

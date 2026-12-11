@@ -1,6 +1,6 @@
 # Moving Upwards · Hugo prototype
 
-**Review only.** Production remains on Jekyll. This prototype is isolated under `_hugo/` and only ports the pandas JSON post. The site title links home and **Posts** opens the article list. Click the sun/moon next to the title to try the other color mode; the first visit follows the browser preference.
+**Review only.** Production remains on Jekyll. This prototype is isolated under `_hugo/` and only ports the pandas JSON post. The site title links home and **Posts** opens the article list. The labeled **Dark mode** / **Light mode** button is in the navigation, separate from the site title; the first visit follows the browser preference. The article's collapsible table of contents uses an indented list without bullets.
 
 ## Preview side by side
 
@@ -15,7 +15,8 @@ bundle exec jekyll serve --host 127.0.0.1 --port 4000
 
 ```sh
 git submodule update --init -- _hugo/themes/PaperMod
-hugo server --source _hugo --bind 127.0.0.1 --port 1313 --buildDrafts --renderToMemory
+hugo server --source _hugo --bind 127.0.0.1 --port 1313 \
+  --baseURL http://127.0.0.1/ --buildDrafts --renderToMemory
 ```
 
 | | Jekyll baseline | Hugo prototype |
@@ -28,6 +29,10 @@ hugo server --source _hugo --bind 127.0.0.1 --port 1313 --buildDrafts --renderTo
 [PaperMod](https://themes.gohugo.io/themes/hugo-papermod/) gives us system-aware dark/light mode, a compact chronological index, and a single-column reading layout with a collapsible table of contents. The same cover photo and credit now sit below the title instead of behind it. The list doesn't require a photo on every post, so it can accommodate short notes as well as long articles. There is a small local stylesheet, but no theme fork or Node build. The theme is pinned to commit `1181196`; the `v8.0` release did not build with the tested Hugo version.
 
 [Hugo Bear Blog](https://themes.gohugo.io/themes/hugo-bearblog/) is a lighter alternative if you'd rather have a text-first site with less visual framing. I would start with PaperMod for the longer technical articles and keep the custom CSS small.
+
+## Try search
+
+Open <http://127.0.0.1:1313/search/> and try `pandas` (title) or `orjson` (body text). [PaperMod's built-in search](https://github.com/adityatelange/hugo-PaperMod/wiki/Features#search-page) uses Fuse.js in the browser and a Hugo-generated JSON index. It needs JavaScript but no search service or Node build. The search page isn't an article or a feed item; only the one migrated article is indexed in a normal prototype build. A draft-enabled preview can also index local drafts, so keep that server local and don't use `--buildDrafts` for publishing.
 
 ## Edit or add a post
 
@@ -50,7 +55,7 @@ I tested [`hugo import jekyll`](https://gohugo.io/commands/hugo_import_jekyll/) 
 If this direction is approved:
 
 1. Port the two remaining posts and About; customize the 404. Verify `/`, `/about/`, `/404.html`, `/feed.xml`, `/sitemap.xml`, `/ml-model-selection/`, `/pandas-json-performance/`, and `/challenges-building-data-driven-orgs/`. The prototype already generates a 404, feed and sitemap, but feed behavior (including existing subscribers) and the custom 404 still need review.
-2. Inventory and check every existing public image and PDF URL, including `/assets/docs/thesis_ds.pdf`; check heading anchors, math rendering and highlighting with the remaining articles in both themes. Search isn't in this prototype: **do you want to retain it?** Choose a solution only after that decision.
+2. Inventory and check every existing public image and PDF URL, including `/assets/docs/thesis_ds.pdf`; check heading anchors, math rendering and highlighting with the remaining articles in both themes. If we keep the prototype's search for the full site, verify the index excludes drafts and any pages you don't want searchable.
 3. Review a proposed cutover before touching production: add a Hugo PR build and route/asset checks while Jekyll still deploys, pin Hugo and the theme, and record the known-good Jekyll revision. After approval, switch the existing GitHub Pages Actions deployment to the validated Hugo artifact in one reviewable change, with no second deploy workflow competing for Pages. Smoke-test live URLs, assets, feed and sitemap. If verification fails, revert that change and rerun the restored Jekyll deployment, then check those URLs again.
 
 Hugo references: [server](https://gohugo.io/commands/hugo_server/), [archetypes](https://gohugo.io/content-management/archetypes/), [front matter](https://gohugo.io/content-management/front-matter/), [figures](https://gohugo.io/shortcodes/figure/), [syntax highlighting](https://gohugo.io/content-management/syntax-highlighting/), [mounts](https://gohugo.io/configuration/module/#mounts), [Pages deployment](https://gohugo.io/hosting-and-deployment/hosting-on-github/).
